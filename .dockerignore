@@ -1,0 +1,9 @@
+node_modules
+data
+downloads
+test/.tmp
+.demo-home
+*.log
+.git
+.gitignore
+docs/ui.png

@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071321" />
+    <meta name="breezeload-token" content="__BREEZELOAD_TOKEN__" />
+    <meta name="breezeload-version" content="__BREEZELOAD_VERSION__" />
+    <title>Breezeload · 下载，如风</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7m4 4v6m4-6v6" /></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.36 1.07V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.07-.36H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .36-1.07V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.38.36.72.66 1 .3.27.67.4 1.07.4H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.6Z" /></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3Z" /><path d="M12 9v4m0 4h.01" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14 2.5-7h4" /></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></symbol>
+      <symbol id="i-drive" viewBox="0 0 24 24"><path d="M4 14h16M6 18h.01M18 18h.01M5 14l2.5-8h9L19 14M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 7M20 4v7h-7" /></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 4M6.2 6.2A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.4-1" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6M12 18h8" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5Z" /><path d="M4 19a2 2 0 0 1 2-2h14" /></symbol>
+      <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M2 12h15a3 3 0 1 1-3 3M4 16h7" /></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z" /><path d="M14 3v6h6" /></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6" /></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4" /></symbol>
+    </svg>
+
+    <div class="aurora" aria-hidden="true">
+      <span class="aurora-blob blob-one"></span>
+      <span class="aurora-blob blob-two"></span>
+      <span class="aurora-blob blob-three"></span>
+      <span class="grain"></span>
+    </div>
+
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Breezeload 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="brand-gradient" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8" />
+                  <stop offset="1" stop-color="#2dd4bf" />
+                </linearGradient>
+              </defs>
+              <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#brand-gradient)" />
+              <path d="M16 23h20a4.5 4.5 0 1 0-4.5-4.5" fill="none" stroke="#071321" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M14 32h19a4.5 4.5 0 1 1-4.5 4.5" fill="none" stroke="#071321" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M21 41h9" fill="none" stroke="#071321" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M41 35v13m0 0 4.5-4.5M41 48l-4.5-4.5" fill="none" stroke="#f0fdff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>Breezeload</strong>
+            <small>下载，如风</small>
+          </span>
+        </a>
+
+        <button class="btn btn-primary new-download" id="open-add" type="button">
+          <svg class="icon"><use href="#i-plus"></use></svg>
+          <span>新建下载</span>
+          <kbd>N</kbd>
+        </button>
+
+        <nav class="nav" aria-label="下载筛选">
+          <p class="nav-label">下载</p>
+          <button class="nav-item is-active" data-filter="all" type="button">
+            <span class="nav-icon"><svg class="icon"><use href="#i-download"></use></svg></span>
+            <span>全部</span>
+            <span class="nav-count" data-count="all">0</span>
+          </button>
+          <button class="nav-item" data-filter="active" type="button">
+            <span class="nav-icon"><svg class="icon"><use href="#i-activity"></use></svg></span>
+            <span>进行中</span>
+            <span class="nav-count" data-count="active">0</span>
+          </button>
+          <button class="nav-item" data-filter="completed" type="button">
+            <span class="nav-icon"><svg class="icon"><use href="#i-check"></use></svg></span>
+            <span>已完成</span>
+            <span class="nav-count" data-count="completed">0</span>
+          </button>
+          <button class="nav-item" data-filter="paused" type="button">
+            <span class="nav-icon"><svg class="icon"><use href="#i-pause"></use></svg></span>
+            <span>已暂停</span>
+            <span class="nav-count" data-count="paused">0</span>
+          </button>
+          <button class="nav-item" data-filter="failed" type="button">
+            <span class="nav-icon"><svg class="icon"><use href="#i-alert"></use></svg></span>
+            <span>失败</span>
+            <span class="nav-count" data-count="failed">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-card">
+          <div class="live-row">
+            <span class="live-dot" id="sse-dot"></span>
+            <span id="sse-label">正在连接…</span>
+            <span class="live-version">v<span class="app-version">__BREEZELOAD_VERSION__</span></span>
+          </div>
+          <p class="live-hint">API 在线，事件流实时同步</p>
+          <div class="sidebar-actions">
+            <button class="mini-btn" id="open-api" type="button">
+              <svg class="icon"><use href="#i-code"></use></svg> API
+            </button>
+            <button class="mini-btn" id="open-settings" type="button">
+              <svg class="icon"><use href="#i-settings"></use></svg> 设置
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-foot">
+          <span class="foot-brand">BREEZELOAD</span>
+          <span>MIT · Self-hosted</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="page-heading">
+            <div class="eyebrow"><span class="eyebrow-line"></span><span id="page-eyebrow">LIBRARY</span></div>
+            <h1 id="page-title">全部下载</h1>
+            <p id="page-subtitle">把链接交给风，剩下的交给 Breezeload。</p>
+          </div>
+          <div class="top-actions">
+            <label class="search" for="search-input">
+              <svg class="icon"><use href="#i-search"></use></svg>
+              <input id="search-input" type="search" placeholder="搜索文件名或 URL" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <button class="icon-btn" id="refresh-button" type="button" aria-label="刷新" title="刷新">
+              <svg class="icon"><use href="#i-refresh"></use></svg>
+            </button>
+            <button class="icon-btn" id="settings-button" type="button" aria-label="设置" title="设置">
+              <svg class="icon"><use href="#i-settings"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="下载概览">
+          <article class="stat-card">
+            <div class="stat-icon tone-sky"><svg class="icon"><use href="#i-activity"></use></svg></div>
+            <div class="stat-content">
+              <span class="stat-label">活动任务</span>
+              <strong class="stat-value" id="stat-active">0</strong>
+              <span class="stat-sub" id="stat-active-sub">队列空闲</span>
+            </div>
+            <span class="stat-spark spark-one" aria-hidden="true"></span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon tone-teal"><svg class="icon"><use href="#i-zap"></use></svg></div>
+            <div class="stat-content">
+              <span class="stat-label">当前速度</span>
+              <strong class="stat-value" id="stat-speed">0 B/s</strong>
+              <span class="stat-sub" id="stat-speed-sub">全局不限速</span>
+            </div>
+            <div class="speed-bars" id="speed-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon tone-violet"><svg class="icon"><use href="#i-check"></use></svg></div>
+            <div class="stat-content">
+              <span class="stat-label">已完成</span>
+              <strong class="stat-value" id="stat-completed">0</strong>
+              <span class="stat-sub" id="stat-completed-sub">共 0 B</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon tone-amber"><svg class="icon"><use href="#i-drive"></use></svg></div>
+            <div class="stat-content">
+              <span class="stat-label">磁盘可用</span>
+              <strong class="stat-value" id="stat-disk">—</strong>
+              <span class="stat-sub" id="stat-disk-sub">读取中</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="library" aria-label="下载列表">
+          <div class="library-head">
+            <div class="library-title">
+              <h2>下载列表</h2>
+              <span class="count-pill" id="visible-count">0</span>
+            </div>
+            <div class="library-tools">
+              <span class="sort-label"><svg class="icon"><use href="#i-filter"></use></svg> 最新优先</span>
+              <button class="text-btn" id="pause-all" type="button">全部暂停</button>
+            </div>
+          </div>
+
+          <div id="task-list" class="task-list" aria-live="polite"></div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-art" aria-hidden="true">
+              <span class="empty-orbit orbit-one"></span>
+              <span class="empty-orbit orbit-two"></span>
+              <svg viewBox="0 0 120 120" class="empty-illustration">
+                <defs>
+                  <linearGradient id="empty-gradient" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38bdf8" />
+                    <stop offset="1" stop-color="#2dd4bf" />
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="42" fill="rgba(56,189,248,.07)" stroke="rgba(125,211,252,.18)" />
+                <path d="M30 48h42a7 7 0 1 0-7-7" fill="none" stroke="url(#empty-gradient)" stroke-width="4" stroke-linecap="round" />
+                <path d="M26 62h38a7 7 0 1 1-7 7" fill="none" stroke="url(#empty-gradient)" stroke-width="4" stroke-linecap="round" />
+                <path d="M38 76h18" fill="none" stroke="url(#empty-gradient)" stroke-width="4" stroke-linecap="round" />
+                <path d="M72 58v26m0 8 8-8m-8 8-8-8" fill="none" stroke="#d9fbff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 id="empty-title">还没有下载任务</h3>
+            <p id="empty-text">把链接拖进窗口，或点击「新建下载」，让第一阵风开始吹。</p>
+            <button class="btn btn-primary" id="empty-action" type="button">
+              <svg class="icon"><use href="#i-plus"></use></svg> <span id="empty-action-label">新建下载</span>
+            </button>
+          </div>
+        </section>
+
+        <footer class="page-foot">
+          <span><span class="foot-dot"></span> Breezeload <span class="app-version">__BREEZELOAD_VERSION__</span></span>
+          <span class="foot-links">
+            <button class="link-btn" id="foot-api" type="button">REST API</button>
+            <button class="link-btn" id="foot-docs" type="button">OpenAPI</button>
+            <a class="link-btn" href="/healthz" target="_blank" rel="noreferrer">Status</a>
+          </span>
+        </footer>
+      </main>
+    </div>
+
+    <dialog class="modal modal-add" id="add-dialog" aria-labelledby="add-title">
+      <form class="modal-card" id="add-form" novalidate>
+        <header class="modal-head">
+          <div>
+            <span class="modal-kicker">NEW DOWNLOAD</span>
+            <h2 id="add-title">新建下载</h2>
+            <p>粘贴一个或多个直链，每行一个。</p>
+          </div>
+          <button class="icon-btn close-btn" type="button" data-close="add-dialog" aria-label="关闭">
+            <svg class="icon"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+
+        <div class="field">
+          <label for="add-urls">下载链接</label>
+          <div class="textarea-shell">
+            <textarea id="add-urls" name="urls" rows="5" spellcheck="false" placeholder="https://example.com/archive.zip&#10;https://example.com/video.mp4"></textarea>
+            <button class="paste-btn" id="paste-url" type="button">
+              <svg class="icon"><use href="#i-copy"></use></svg> 粘贴
+            </button>
+          </div>
+          <p class="field-hint">支持 HTTP / HTTPS，自动识别文件名、大小与断点续传。</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="add-dir">保存到</label>
+            <input id="add-dir" name="dir" type="text" spellcheck="false" />
+          </div>
+          <div class="field">
+            <label for="add-connections">连接数</label>
+            <select id="add-connections" name="connections">
+              <option value="1">1 · 单线程</option>
+              <option value="2">2</option>
+              <option value="4">4</option>
+              <option value="6" selected>6 · 推荐</option>
+              <option value="8">8</option>
+              <option value="12">12</option>
+              <option value="16">16 · 极限</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="add-filename">文件名 <span class="label-optional">可选</span></label>
+          <input id="add-filename" name="filename" type="text" spellcheck="false" placeholder="留空则自动识别（批量模式不可用）" />
+        </div>
+
+        <details class="advanced">
+          <summary>
+            <span><svg class="icon"><use href="#i-terminal"></use></svg> 高级选项</span>
+            <svg class="icon chev"><use href="#i-chevron"></use></svg>
+          </summary>
+          <div class="advanced-body">
+            <div class="field">
+              <label for="add-headers">请求头 <span class="label-optional">JSON</span></label>
+              <textarea id="add-headers" rows="3" spellcheck="false" placeholder='{"Referer": "https://example.com", "Cookie": "..."}'></textarea>
+              <p class="field-hint">用于鉴权、防盗链或 Cookie。请勿提交给不可信服务器。</p>
+            </div>
+            <label class="switch-row">
+              <span>
+                <strong>创建后立即开始</strong>
+                <small>关闭后任务将以暂停状态加入列表</small>
+              </span>
+              <input id="add-start" type="checkbox" checked />
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+        </details>
+
+        <p class="form-error" id="add-error" role="alert"></p>
+
+        <footer class="modal-foot">
+          <span class="foot-note"><svg class="icon"><use href="#i-wind"></use></svg> 由本地 Breezeload 引擎执行</span>
+          <div class="footer-buttons">
+            <button class="btn btn-ghost" type="button" data-close="add-dialog">取消</button>
+            <button class="btn btn-primary" type="submit" id="add-submit">
+              <svg class="icon"><use href="#i-arrow-down"></use></svg>
+              <span>开始下载</span>
+            </button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="modal modal-settings" id="settings-dialog" aria-labelledby="settings-title">
+      <form class="modal-card" id="settings-form">
+        <header class="modal-head">
+          <div>
+            <span class="modal-kicker">PREFERENCES</span>
+            <h2 id="settings-title">设置</h2>
+            <p>调整引擎行为，修改会立即生效并持久化。</p>
+          </div>
+          <button class="icon-btn close-btn" type="button" data-close="settings-dialog" aria-label="关闭">
+            <svg class="icon"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+
+        <div class="settings-section">
+          <h3>下载</h3>
+          <div class="field">
+            <label for="setting-dir">默认保存目录</label>
+            <input id="setting-dir" type="text" spellcheck="false" />
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="setting-max-concurrent">最大同时下载</label>
+              <select id="setting-max-concurrent">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="8">8</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="setting-connections">默认连接数</label>
+              <select id="setting-connections">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="4">4</option>
+                <option value="6">6</option>
+                <option value="8">8</option>
+                <option value="12">12</option>
+                <option value="16">16</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="setting-speed">全局限速 <span class="label-optional">MB/s，0 为不限</span></label>
+            <div class="input-with-suffix">
+              <input id="setting-speed" type="number" min="0" max="10000" step="0.1" inputmode="decimal" />
+              <span>MB/s</span>
+            </div>
+          </div>
+          <label class="switch-row">
+            <span>
+              <strong>启动时恢复任务</strong>
+              <small>服务重启后自动继续未完成的任务</small>
+            </span>
+            <input id="setting-auto-resume" type="checkbox" />
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <h3>API 访问</h3>
+          <div class="field">
+            <label for="setting-key">API 密钥</label>
+            <div class="secret-field">
+              <input id="setting-key" type="password" readonly />
+              <button class="secret-toggle" id="toggle-setting-key" type="button" aria-label="显示密钥">
+                <svg class="icon"><use href="#i-eye"></use></svg>
+              </button>
+              <button class="secret-toggle" id="copy-setting-key" type="button" aria-label="复制密钥">
+                <svg class="icon"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+            <p class="field-hint">所有 <code>/api/v1</code> 请求都需要它。本地访问时 Web UI 会自动登录。</p>
+          </div>
+          <div class="settings-api-row">
+            <span><svg class="icon"><use href="#i-link"></use></svg> <code id="setting-base">/api/v1</code></span>
+            <button class="text-btn" id="open-api-from-settings" type="button">查看接入示例 <svg class="icon"><use href="#i-chevron"></use></svg></button>
+          </div>
+        </div>
+
+        <p class="form-error" id="settings-error" role="alert"></p>
+
+        <footer class="modal-foot">
+          <span class="foot-note">配置保存在 <code>~/.breezeload/config.json</code></span>
+          <div class="footer-buttons">
+            <button class="btn btn-ghost" type="button" data-close="settings-dialog">取消</button>
+            <button class="btn btn-primary" type="submit" id="settings-save">
+              <svg class="icon"><use href="#i-check"></use></svg> 保存设置
+            </button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="modal modal-api" id="api-dialog" aria-labelledby="api-title">
+      <div class="modal-card">
+        <header class="modal-head">
+          <div>
+            <span class="modal-kicker">DEVELOPER API</span>
+            <h2 id="api-title">用代码指挥下载</h2>
+            <p>一个密钥，一套 REST API，任何语言都能调用。</p>
+          </div>
+          <button class="icon-btn close-btn" type="button" data-close="api-dialog" aria-label="关闭">
+            <svg class="icon"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+
+        <div class="api-endpoint">
+          <span class="api-method">BASE</span>
+          <code id="api-base">http://127.0.0.1:8787/api/v1</code>
+          <button class="copy-chip" type="button" data-copy-target="api-base" aria-label="复制 API 地址">
+            <svg class="icon"><use href="#i-copy"></use></svg>
+          </button>
+        </div>
+
+        <div class="api-key-row">
+          <div>
+            <span class="field-label">API KEY</span>
+            <code id="api-key-display">••••••••••••••••</code>
+          </div>
+          <div class="api-key-actions">
+            <button class="icon-btn" id="toggle-api-key" type="button" aria-label="显示密钥"><svg class="icon"><use href="#i-eye"></use></svg></button>
+            <button class="icon-btn" id="copy-api-key" type="button" aria-label="复制密钥"><svg class="icon"><use href="#i-copy"></use></svg></button>
+          </div>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-tabs" role="tablist">
+            <button class="code-tab is-active" data-lang="curl" type="button">curl</button>
+            <button class="code-tab" data-lang="javascript" type="button">JavaScript</button>
+            <button class="code-tab" data-lang="python" type="button">Python</button>
+          </div>
+          <div class="code-body">
+            <pre><code id="example-code"></code></pre>
+            <button class="copy-code" id="copy-example" type="button"><svg class="icon"><use href="#i-copy"></use></svg> 复制</button>
+          </div>
+        </div>
+
+        <div class="endpoint-list">
+          <div><span class="api-method get">GET</span><code>/tasks</code><span>列出任务</span></div>
+          <div><span class="api-method post">POST</span><code>/tasks</code><span>新建下载</span></div>
+          <div><span class="api-method post">POST</span><code>/tasks/{id}/pause</code><span>暂停</span></div>
+          <div><span class="api-method get">GET</span><code>/events</code><span>SSE 实时事件</span></div>
+        </div>
+
+        <footer class="modal-foot">
+          <span class="foot-note"><svg class="icon"><use href="#i-book"></use></svg> 完整规范见 <code>/api/v1/openapi.json</code></span>
+          <div class="footer-buttons">
+            <a class="btn btn-ghost" href="/api/v1/openapi.json" target="_blank" rel="noreferrer">
+              OpenAPI <svg class="icon"><use href="#i-external"></use></svg>
+            </a>
+            <button class="btn btn-primary" type="button" data-close="api-dialog">完成</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog class="modal modal-token" id="token-dialog" aria-labelledby="token-title">
+      <form class="modal-card" id="token-form">
+        <header class="modal-head">
+          <div>
+            <span class="modal-kicker">AUTHENTICATION</span>
+            <h2 id="token-title">连接你的 Breezeload</h2>
+            <p>输入启动服务时终端打印的 API 密钥。</p>
+          </div>
+        </header>
+        <div class="token-art" aria-hidden="true">
+          <svg class="icon"><use href="#i-key"></use></svg>
+          <span class="token-orbit"></span>
+        </div>
+        <div class="field">
+          <label for="token-input">API Key</label>
+          <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="bl_..." />
+          <p class="field-hint" id="token-hint">本地访问时密钥通常会自动填入。远程访问请在服务器的启动日志中查找。</p>
+        </div>
+        <p class="form-error" id="token-error" role="alert"></p>
+        <footer class="modal-foot">
+          <span class="foot-note"><svg class="icon"><use href="#i-wind"></use></svg> 自托管 · 数据只留在你的机器</span>
+          <div class="footer-buttons">
+            <button class="btn btn-primary" type="submit" id="token-submit">连接</button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="modal modal-confirm" id="confirm-dialog" aria-labelledby="confirm-title">
+      <div class="modal-card">
+        <header class="modal-head">
+          <div>
+            <span class="modal-kicker">CONFIRM</span>
+            <h2 id="confirm-title">移除下载？</h2>
+            <p id="confirm-message">此操作会停止任务并清理未完成的临时文件。</p>
+          </div>
+          <button class="icon-btn close-btn" type="button" data-close="confirm-dialog" aria-label="关闭">
+            <svg class="icon"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+        <label class="check-row" id="confirm-delete-row">
+          <input type="checkbox" id="confirm-delete-file" />
+          <span class="checkbox"></span>
+          <span>同时删除磁盘上的文件</span>
+        </label>
+        <footer class="modal-foot">
+          <span class="foot-note">不可撤销</span>
+          <div class="footer-buttons">
+            <button class="btn btn-ghost" type="button" data-close="confirm-dialog">取消</button>
+            <button class="btn btn-danger" type="button" id="confirm-ok">确认移除</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <div class="task-menu" id="task-menu" hidden>
+      <button type="button" data-menu="copy-url"><svg class="icon"><use href="#i-link"></use></svg> 复制链接</button>
+      <button type="button" data-menu="copy-path"><svg class="icon"><use href="#i-folder"></use></svg> 复制保存路径</button>
+      <button type="button" data-menu="retry"><svg class="icon"><use href="#i-refresh"></use></svg> 重新开始</button>
+      <button type="button" data-menu="remove"><svg class="icon"><use href="#i-trash"></use></svg> 从列表移除</button>
+      <button type="button" data-menu="delete-file" class="danger"><svg class="icon"><use href="#i-trash"></use></svg> 删除文件</button>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+    <div class="drop-overlay" id="drop-overlay" aria-hidden="true">
+      <div class="drop-card">
+        <svg class="icon"><use href="#i-download"></use></svg>
+        <strong>松手，开始下载</strong>
+        <span>把链接拖到这里</span>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

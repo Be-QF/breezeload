@@ -1,0 +1,42 @@
+{
+  "name": "breezeload",
+  "version": "1.0.0",
+  "description": "A fast, scriptable download manager with a first-class HTTP API and a breezy web UI.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./sdk": "./sdk/breezeload.mjs"
+  },
+  "bin": {
+    "breezeload": "./bin/breezeload.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "public",
+    "sdk",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/breezeload.js serve",
+    "dev": "node --watch bin/breezeload.js serve",
+    "demo": "node scripts/demo.js",
+    "test": "node --test --test-concurrency=1 test/",
+    "test:watch": "node --test --watch test/"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "keywords": [
+    "download-manager",
+    "downloader",
+    "api",
+    "resume",
+    "segmented-download",
+    "self-hosted"
+  ],
+  "license": "MIT"
+}

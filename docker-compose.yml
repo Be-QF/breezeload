@@ -1,0 +1,17 @@
+services:
+  breezeload:
+    build: .
+    image: breezeload:latest
+    container_name: breezeload
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      BREEZELOAD_API_KEY: ${BREEZELOAD_API_KEY:?set BREEZELOAD_API_KEY in .env}
+      BREEZELOAD_MAX_CONCURRENT: "3"
+      BREEZELOAD_CONNECTIONS: "6"
+      # BREEZELOAD_SPEED_LIMIT: "10485760"
+      BREEZELOAD_AUTO_RESUME: "true"
+    volumes:
+      - ./data:/data
+      - ./downloads:/downloads

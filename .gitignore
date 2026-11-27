@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Runtime data (Breezeload home, queues, partial downloads)
+.breezeload/
+.demo-home/
+data/
+downloads/
+*.part
+*.part.tmp
+
+# Test and build artifacts
+test/.tmp/
+tmp/
+coverage/
+dist/
+build/
+*.egg-info/
+sdk/dist/
+sdk/build/
+
+# Byte-compiled / Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs and editor/OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Packed tarballs
+*.tgz
